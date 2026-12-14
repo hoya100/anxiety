@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>불안 정리</title>
+<meta name="theme-color" content="#f4f1ec">
+<style>
+  :root {
+    --bg: #f4f1ec;
+    --card: #fffdf9;
+    --ink: #2f2c28;
+    --muted: #7a736a;
+    --line: #e4ddd2;
+    --accent: #5b7a6e;
+    --accent-soft: #e6eee9;
+    --warm: #b9825a;
+    --warm-soft: #f6ebe1;
+    --danger: #a5523f;
+    --danger-soft: #f7e6e1;
+    --radius: 16px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1d1f1e;
+      --card: #262927;
+      --ink: #ece8e1;
+      --muted: #a39d93;
+      --line: #393d3a;
+      --accent: #8fb3a4;
+      --accent-soft: #2c3632;
+      --warm: #d6a37c;
+      --warm-soft: #3a3129;
+      --danger: #e09a87;
+      --danger-soft: #3b2a26;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  main { max-width: 640px; margin: 0 auto; padding: 32px 18px 80px; }
+  header { margin-bottom: 22px; }
+  h1 { font-size: 1.6rem; margin: 0 0 4px; letter-spacing: -0.02em; }
+  .sub { color: var(--muted); margin: 0; font-size: 0.95rem; }
+
+  textarea {
+    width: 100%;
+    min-height: 200px;
+    padding: 16px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--card);
+    color: var(--ink);
+    font: inherit;
+    font-size: 1rem;
+    resize: vertical;
+    outline: none;
+  }
+  textarea:focus { border-color: var(--accent); }
+
+  .row { display: flex; gap: 10px; margin-top: 12px; align-items: center; }
+  button {
+    font: inherit;
+    border: none;
+    border-radius: 999px;
+    padding: 12px 22px;
+    cursor: pointer;
+  }
+  .primary { background: var(--accent); color: #fff; font-weight: 600; flex: 1; }
+  .primary:disabled { opacity: 0.55; cursor: default; }
+  .ghost { background: transparent; color: var(--muted); padding: 12px 14px; }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 18px 18px 16px;
+    margin-top: 16px;
+  }
+  .card h2 {
+    font-size: 1rem;
+    margin: 0 0 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .num {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 24px; height: 24px; border-radius: 50%;
+    background: var(--accent-soft); color: var(--accent);
+    font-size: 0.8rem; font-weight: 700;
+  }
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 480px) { .split { grid-template-columns: 1fr; } }
+  .box { border-radius: 12px; padding: 12px 14px; }
+  .box.can { background: var(--accent-soft); }
+  .box.cant { background: var(--warm-soft); }
+  .box h3 { font-size: 0.85rem; margin: 0 0 6px; color: var(--muted); font-weight: 600; }
+  ul { margin: 0; padding-left: 18px; }
+  li { margin: 3px 0; }
+
+  .step {
+    background: var(--accent-soft);
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-weight: 600;
+  }
+  .label { font-size: 0.85rem; color: var(--muted); margin: 14px 0 6px; font-weight: 600; }
+
+  dl { margin: 0; display: grid; gap: 10px; }
+  dt { font-size: 0.85rem; color: var(--muted); font-weight: 600; }
+  dd { margin: 2px 0 0; }
+  .worry { font-weight: 600; margin-bottom: 12px; }
+  .closing {
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px dashed var(--line);
+    font-style: normal;
+  }
+
+  .crisis { background: var(--danger-soft); border-color: transparent; }
+  .crisis h2 { color: var(--danger); }
+  .crisis a { color: var(--danger); font-weight: 700; }
+
+  .error { color: var(--danger); margin-top: 12px; font-size: 0.95rem; }
+  .hidden { display: none !important; }
+
+  details.settings {
+    margin-top: 28px;
+    border-top: 1px solid var(--line);
+    padding-top: 14px;
+    color: var(--muted);
+    font-size: 0.92rem;
+  }
+  details.settings summary { cursor: pointer; }
+  .settings input {
+    width: 100%;
+    margin-top: 10px;
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--card);
+    color: var(--ink);
+    font: inherit;
+  }
+  .settings .row button { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+  .note { font-size: 0.85rem; color: var(--muted); margin: 10px 0 0; }
+
+  .spinner {
+    width: 16px; height: 16px; border-radius: 50%;
+    border: 2px solid rgba(255,255,255,0.5); border-top-color: #fff;
+    display: inline-block; vertical-align: -3px; margin-right: 8px;
+    animation: spin 0.8s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>불안 정리</h1>
+    <p class="sub">머릿속에 있는 거 그냥 다 쏟아내. 정리는 여기서 할게.</p>
+  </header>
+
+  <textarea id="input" placeholder="예) 공부도 해야 하고 사이트도 만들고 싶은데 할 게 너무 많아서 뭐부터 해야 할지 모르겠어. 공무원 시험도 걱정되고..."></textarea>
+  <div class="row">
+    <button id="go" class="primary">정리하기</button>
+    <button id="clear" class="ghost">지우기</button>
+  </div>
+  <p id="error" class="error hidden"></p>
+
+  <!-- 위기 안내 -->
+  <section id="crisis" class="card crisis hidden" aria-live="polite">
+    <h2>지금은 정리보다 사람이 먼저야</h2>
+    <p>많이 힘든 상태인 것 같아. 이건 혼자 정리할 문제가 아니라 사람이랑 같이 이야기해야 하는 거야. 지금 바로 연락할 수 있어.</p>
+    <ul>
+      <li><a href="tel:109">109</a> 자살예방 상담전화 (24시간)</li>
+      <li><a href="tel:1388">1388</a> 청소년 상담 (24시간, 문자도 가능)</li>
+      <li>위험이 급하면 <a href="tel:119">119</a></li>
+    </ul>
+    <p class="note">가족이나 믿을 수 있는 사람한테 "지금 좀 힘들어" 한마디만 보내는 것도 좋아.</p>
+  </section>
+
+  <!-- 결과 -->
+  <div id="result" class="hidden" aria-live="polite">
+    <section class="card">
+      <h2><span class="num">1</span>바꿀 수 있는 것 / 바꿀 수 없는 것</h2>
+      <div class="split">
+        <div class="box can">
+          <h3>바꿀 수 있는 것</h3>
+          <ul id="changeable"></ul>
+        </div>
+        <div class="box cant">
+          <h3>바꿀 수 없는 것</h3>
+          <ul id="unchangeable"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2><span class="num">2</span>다음 한 걸음</h2>
+      <div class="step" id="nextStep"></div>
+      <p class="label">오늘은 안 해도 되는 것</p>
+      <ul id="letGo"></ul>
+    </section>
+
+    <section class="card">
+      <h2><span class="num">3</span>걱정 현실 점검</h2>
+      <div class="worry" id="worry"></div>
+      <dl>
+        <div><dt>최악의 경우</dt><dd id="worst"></dd></div>
+        <div><dt>실제 가능성</dt><dd id="likelihood"></dd></div>
+        <div><dt>그래도 할 수 있는 것</dt><dd id="coping"></dd></div>
+      </dl>
+      <p class="closing" id="closing"></p>
+    </section>
+  </div>
+
+  <details class="settings" id="settings">
+    <summary>설정 (API 키)</summary>
+    <p class="note">정리는 Claude API로 해. 키는 이 브라우저에만 저장되고 다른 곳으로는 안 보내져 (Anthropic API 호출에만 쓰여).</p>
+    <input id="apiKey" type="password" placeholder="sk-ant-..." autocomplete="off">
+    <div class="row">
+      <button id="saveKey">저장</button>
+      <button id="removeKey" class="ghost">키 지우기</button>
+    </div>
+    <p class="note" id="keyStatus"></p>
+  </details>
+</main>
+
+<script>
+(() => {
+  const MODEL = "claude-haiku-5-5";
+  const STORAGE_KEY = "anxiety.apiKey";
+
+  const $ = (id) => document.getElementById(id);
+  const input = $("input");
+  const go = $("go");
+  const errorEl = $("error");
+  const resultEl = $("result");
+  const crisisEl = $("crisis");
+
+  // ---------- 저장소 (실패해도 앱은 돌아가게) ----------
+  let memoryKey = "";
+  function loadKey() {
+    try { return localStorage.getItem(STORAGE_KEY) || memoryKey; } catch { return memoryKey; }
+  }
+  function saveKey(v) {
+    memoryKey = v;
+    try { localStorage.setItem(STORAGE_KEY, v); } catch { /* 메모리에만 보관 */ }
+  }
+  function removeKey() {
+    memoryKey = "";
+    try { localStorage.removeItem(STORAGE_KEY); } catch { /* 무시 */ }
+  }
+  function refreshKeyStatus() {
+    $("keyStatus").textContent = loadKey() ? "키가 저장돼 있어." : "아직 키가 없어.";
+  }
+
+  $("saveKey").addEventListener("click", () => {
+    const v = $("apiKey").value.trim();
+    if (!v) return;
+    saveKey(v);
+    $("apiKey").value = "";
+    refreshKeyStatus();
+  });
+  $("removeKey").addEventListener("click", () => { removeKey(); refreshKeyStatus(); });
+  refreshKeyStatus();
+
+  // ---------- 위기 신호 (API 부르기 전에 먼저 확인) ----------
+  const CRISIS_PATTERNS = [
+    /자살/, /자해/, /죽고\s*싶/, /죽어\s*버리/, /죽을\s*거/, /목숨을?\s*끊/,
+    /사라지고\s*싶/, /살기\s*싫/, /살고\s*싶지\s*않/, /끝내고\s*싶/,
+    /유서/, /손목/, /뛰어내리/
+  ];
+  function looksLikeCrisis(text) {
+    return CRISIS_PATTERNS.some((re) => re.test(text));
+  }
+
+  // ---------- 프롬프트 ----------
+  const SYSTEM = `너는 불안한 사람의 생각을 정리해 주는 도우미야. 사용자는 머릿속에 있는 불안을 두서없이 쏟아낸다. 너는 반말로, 솔직하고 현실적으로, 짧게 정리한다.
+
+규칙:
+- "힘내", "다 잘될 거야", "괜찮아질 거야" 같은 뻔한 위로는 절대 쓰지 마.
+- 사용자가 쓴 내용에 있는 것만 다뤄. 없는 사실을 지어내지 마.
+- 각 항목은 한 문장, 짧게.
+- 의료적 진단이나 치료 조언은 하지 마.
+- 사용자가 자살, 자해, 죽고 싶다는 생각, 스스로를 해칠 계획을 조금이라도 드러내면 crisis를 true로 하고 나머지는 빈 값으로 둬.
+
+반드시 아래 JSON 하나만 출력해. 설명이나 코드블록 없이.
+{
+  "crisis": false,
+  "changeable": ["내가 바꿀 수 있는 것", "..."],
+  "unchangeable": ["내가 바꿀 수 없는 것", "..."],
+  "next_step": "바꿀 수 있는 것 중 5분 안에 끝나는 아주 작은 행동 하나. 구체적으로.",
+  "let_go": ["오늘은 걱정하지 않아도 되는 것과 그 이유를 짧게", "..."],
+  "reality_check": {
+    "worry": "가장 큰 걱정 하나를 사용자 말투로 한 문장",
+    "worst": "최악의 경우",
+    "likelihood": "실제로 그렇게 될 가능성에 대한 솔직한 판단",
+    "coping": "최악이 와도 할 수 있는 대처"
+  },
+  "closing": "사용자가 쓴 내용을 구체적으로 짚는 마무리 한 문장"
+}
+
+changeable, unchangeable, let_go는 각각 1~4개.`;
+
+  // ---------- 화면 ----------
+  function showError(msg) {
+    errorEl.textContent = msg;
+    errorEl.classList.remove("hidden");
+  }
+  function clearView() {
+    errorEl.classList.add("hidden");
+    resultEl.classList.add("hidden");
+    crisisEl.classList.add("hidden");
+  }
+  function fillList(id, items) {
+    const ul = $(id);
+    ul.replaceChildren();
+    (Array.isArray(items) ? items : []).forEach((t) => {
+      const li = document.createElement("li");
+      li.textContent = String(t);
+      ul.appendChild(li);
+    });
+    if (!ul.children.length) {
+      const li = document.createElement("li");
+      li.textContent = "—";
+      ul.appendChild(li);
+    }
+  }
+  function setText(id, v) { $(id).textContent = v ? String(v) : "—"; }
+
+  function render(data) {
+    if (data.crisis) {
+      crisisEl.classList.remove("hidden");
+      crisisEl.scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
+    fillList("changeable", data.changeable);
+    fillList("unchangeable", data.unchangeable);
+    setText("nextStep", data.next_step);
+    fillList("letGo", data.let_go);
+    const rc = data.reality_check || {};
+    setText("worry", rc.worry);
+    setText("worst", rc.worst);
+    setText("likelihood", rc.likelihood);
+    setText("coping", rc.coping);
+    setText("closing", data.closing);
+    resultEl.classList.remove("hidden");
+    resultEl.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  function parseJSON(text) {
+    try { return JSON.parse(text); } catch { /* 아래에서 다시 시도 */ }
+    const start = text.indexOf("{");
+    const end = text.lastIndexOf("}");
+    if (start === -1 || end <= start) throw new Error("정리 결과를 읽지 못했어. 다시 한 번 눌러 줘.");
+    return JSON.parse(text.slice(start, end + 1));
+  }
+
+  // ---------- API ----------
+  async function organize(text, key) {
+    const res = await fetch("https://api.anthropic.com/v1/messages", {
+      method: "POST",
+      headers: {
+        "content-type": "application/json",
+        "x-api-key": key,
+        "anthropic-version": "2023-06-01",
+        "anthropic-dangerous-direct-browser-access": "true"
+      },
+      body: JSON.stringify({
+        model: MODEL,
+        max_tokens: 1200,
+        system: SYSTEM,
+        messages: [{ role: "user", content: text }]
+      })
+    });
+    if (!res.ok) {
+      let detail = "";
+      try { detail = (await res.json())?.error?.message || ""; } catch { /* 무시 */ }
+      if (res.status === 401) throw new Error("API 키가 맞지 않아. 설정에서 다시 넣어 줘.");
+      if (res.status === 429) throw new Error("요청이 너무 많거나 크레딧이 부족해. 잠깐 뒤에 다시 해 봐.");
+      throw new Error(`정리하다가 문제가 생겼어 (${res.status}). ${detail}`.trim());
+    }
+    const body = await res.json();
+    const out = (body.content || []).filter((c) => c.type === "text").map((c) => c.text).join("");
+    return parseJSON(out);
+  }
+
+  go.addEventListener("click", async () => {
+    clearView();
+    const text = input.value.trim();
+    if (!text) { showError("뭐든 한 줄이라도 써 줘."); return; }
+
+    if (looksLikeCrisis(text)) { render({ crisis: true }); return; }
+
+    const key = loadKey();
+    if (!key) {
+      showError("먼저 아래 설정에서 API 키를 넣어 줘.");
+      $("settings").open = true;
+      return;
+    }
+
+    go.disabled = true;
+    go.innerHTML = '<span class="spinner"></span>정리하는 중...';
+    try {
+      render(await organize(text, key));
+    } catch (e) {
+      showError(e.message || "알 수 없는 문제가 생겼어.");
+    } finally {
+      go.disabled = false;
+      go.textContent = "정리하기";
+    }
+  });
+
+  $("clear").addEventListener("click", () => { input.value = ""; clearView(); input.focus(); });
+})();
+</script>
+</body>
+</html>
